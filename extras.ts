@@ -85,6 +85,30 @@ namespace extras {
     export function typeof_block(thing: any) {
         return typeof thing
     }
+
+    /**
+     * Generates a unique number from internal device data. Number is random on sim.
+     */
+    //% block
+    export function deviceSerialNumber() {
+        return control.deviceSerialNumber()
+    }
+
+    /**
+     * Returns a long unique buffer based on internal device data. Returns a random buffer on sim.
+     */
+    //% block
+    export function deviceLongSerialNumber() {
+        return control.deviceLongSerialNumber()
+    }
+
+    /**
+     * Returns "sim" on simulator, otherwise returns the current system software version.
+     */
+    //% block
+    export function deviceSoftwareVersion() {
+        return control.deviceDalVersion()
+    }
 }
 
 namespace loops {
@@ -412,6 +436,24 @@ namespace images {
     }
 
     /**
+     * Copy a row from a source image to a destination image, stretching or compressing to fit the dimensions of the destination rectangle, if necessary.
+     */
+    //% block="Blit row from $source at sx $sx sy $sy onto $target at x $tx y $ty"
+    //% blockId="extras_BlitRow_Block_API"
+    //% source.shadow=variables_get
+    //% source.defl=picture
+    //% target.shadow=variables_get
+    //% target.defl="picture"
+    //% sx.defl=0
+    //% sy.defl=0
+    //% tx.defl=0
+    //% ty.defl=0
+    //% group="Drawing"
+    export function blitrow(source: Image, sx: number, sy: number, target: Image, tx: number, ty: number) {
+        target.blitRow(tx, ty, source, sx, sy)
+    }
+
+    /**
      * Creates a new image by scaling a source image
      */
     //% block="Create image of $source scaled by width $width height $height"
@@ -595,13 +637,33 @@ namespace buffer {
     export function bufferReadNumber_block(b: Buffer, t: NumberFormat, p: number) {
         return b.getNumber(t, p)
     }
-}
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //% block="$b=variables_get(buffer) length"
+    export function bufferLength_block(b: Buffer) {
+        return b.length
+    }
+
+    //% block="Convert buffer $b=variables_get(buffer) $t to array"
+    export function bufferToArray_block(b: Buffer, t: NumberFormat) {
+        return b.toArray(t)
+    }
+
+    //% block="$b=variables_get(buffer) to base 64 string"
+    export function bufferToBase64_block(b: Buffer) {
+        return b.toBase64()
+    }
+
+    //% block="$b=variables_get(buffer) to hex string"
+    export function bufferToHex_block(b: Buffer) {
+        return b.toHex()
+    }
+
+    //% block="$b=variables_get(buffer) write $c=variables_get(buffer) at $o"
+    export function bufferWriteBuffer_block(b: Buffer, c: Buffer, o: number) {
+        return b.write(o, c)
+    }
+
+}
 
 namespace arrays_blocks {
     //% blockID="extras_slice_array"

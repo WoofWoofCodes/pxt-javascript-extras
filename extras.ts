@@ -573,7 +573,7 @@ namespace buffer {
 
     //% blockID="extras_create_buffer"
     //% block="create empty buffer with length $l"
-    //% group="create"
+    //% group="Create"
     //% weight=100
     export function createBuffer_block(l: number) {
         return control.createBuffer(l)
@@ -583,21 +583,21 @@ namespace buffer {
     //% block="create buffer from array $a"
     //% a.shadow=variables_get
     //% a.defl="list"
-    //% group="create"
+    //% group="Create"
     export function createBufferFromArray_block(a: Array<number>) {
         return Buffer.fromArray(a)
     }
 
     //% blockID="extras_create_buffer_from_base64"
     //% block="create buffer from base 64 string $s"
-    //% group="create"
+    //% group="Create"
     export function createBufferFromBase64_block(s: string) {
         return Buffer.fromBase64(s)
     }
 
     //% blockID="extras_create_buffer_from_hex"
     //% block="create buffer from hex string $s"
-    //% group="create"
+    //% group="Create"
     export function createBufferFromHex_block(s: string) {
         return Buffer.fromHex(s)
     }
@@ -648,21 +648,36 @@ namespace buffer {
         return b.toArray(t)
     }
 
-    //% block="$b=variables_get(buffer) to base 64 string"
-    export function bufferToBase64_block(b: Buffer) {
-        return b.toBase64()
-    }
-
-    //% block="$b=variables_get(buffer) to hex string"
-    export function bufferToHex_block(b: Buffer) {
-        return b.toHex()
-    }
-
     //% block="$b=variables_get(buffer) write $c=variables_get(buffer) at $o"
     export function bufferWriteBuffer_block(b: Buffer, c: Buffer, o: number) {
         return b.write(o, c)
     }
 
+    //% block="fill $b=variables_get(buffer) with $n at offset $offset || length $length"
+    export function bufferFill_block(b: Buffer, n: number, offset?: number, length?: number) {
+        return b.fill(n, offset, length)
+    }
+
+    //% block="$b=variables_get(buffer) to base 64 string"
+    //% group="Transformations"
+    export function bufferToBase64_block(b: Buffer) {
+        return b.toBase64()
+    }
+
+    //% block="$b=variables_get(buffer) to hex string"
+    //% group="Transformations"
+    export function bufferToHex_block(b: Buffer) {
+        return b.toHex()
+    }
+
+    /**
+     * Convert a buffer to a string, assuming UTF8 encoding.
+     */
+    //% block="$b=variables_get(buffer) to string"
+    //% group="Transformations"
+    export function bufferToString_block(b: Buffer) {
+        return b.toString()
+    }
 }
 
 namespace arrays_blocks {
